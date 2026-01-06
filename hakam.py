@@ -5,7 +5,6 @@ BASE_URL = "http://10.3.10.104:3000"
 
 def main():
     try:
-        # 1. Hämta token
         token_response = requests.post(f"{BASE_URL}/api/token")
         token_response.raise_for_status()
         token = token_response.json().get("token")
@@ -13,7 +12,7 @@ def main():
             print("Token saknas i svaret.")
             return
 
-        # 2. Verifiera token
+        
         headers = {"Authorization": f"Bearer {token}"}
         verify_response = requests.post(f"{BASE_URL}/api/verify", headers=headers)
         verify_response.raise_for_status()
@@ -42,4 +41,5 @@ def main():
 
 
 if __name__ == "__main__":
+
     main()
